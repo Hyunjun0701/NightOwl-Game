@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NIGHT OWL — A0 포스터</title>
+<!-- A0 세로(841 x 1189 mm) 인쇄용 포스터. 키 아트는 build_panel.py 가 out/assets/hero.jpg 로 만든다(실제 게임 장면). -->
+<style>
+@font-face { font-family: 'Galmuri'; src: url('../../Assets/ThirdParty/Fonts/Galmuri/Galmuri11-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Noto'; src: url('../../Assets/ThirdParty/Fonts/NotoSansKR/NotoSansKR-Medium.ttf'); font-weight: 500; }
+@page { size: 841mm 1189mm; margin: 0; }
+:root { --ink: #06050f; --text: #f0eee6; --dim: #a9abcf; --yellow: #fcee0a; --cyan: #05d9e8; --pink: #ff2a6d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 841mm; height: 1189mm; background: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Noto', sans-serif; font-weight: 500; color: var(--text); overflow: hidden; }
+.page { position: relative; width: 841mm; height: 1189mm; overflow: hidden; }
+
+/* 키 아트가 종이 전체를 덮고, 아래 3분의 1은 제목이 놓이도록 어두워진다 */
+.art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(6,5,15,0.3) 0, transparent 8%, transparent 60%, rgba(6,5,15,0.62) 74%, rgba(6,5,15,0.93) 88%, var(--ink) 100%); }
+
+/* 제목: 게임 타이틀과 같은 픽셀 글꼴, 색수차처럼 양옆으로 갈라진 청록·분홍 */
+.title { position: absolute; left: 0; right: 0; bottom: 118mm; text-align: center; }
+.kr span { display: inline-block; padding: 1.8mm 7mm 2.2mm 9mm; background: var(--pink); color: var(--ink);
+  font-family: 'Galmuri'; font-weight: 700; font-size: 13mm; letter-spacing: 2mm; }
+h1 { position: relative; display: inline-block; margin-top: 7mm; padding-left: 7mm; font-family: 'Galmuri'; font-weight: 700; font-size: 114mm; line-height: 0.96;
+  letter-spacing: 7mm; white-space: nowrap; color: var(--yellow); text-shadow: -2.8mm 0 0 var(--cyan), 2.8mm 0 0 var(--pink), 4.8mm 4.8mm 0 var(--ink); }
+h1 s { position: absolute; left: -5mm; right: -5mm; height: 2.4mm; background: var(--ink); }   /* 글자를 가로지르는 끊긴 줄 */
+h1 s:nth-child(1) { top: 33%; }
+h1 s:nth-child(2) { top: 61%; left: 38%; height: 1.5mm; }
+.tag { margin-top: 20mm; padding-left: 6mm; font-family: 'Galmuri'; font-weight: 700; font-size: 15mm; letter-spacing: 6mm; }
+
+/* 맨 아래 한 줄 */
+.bill { position: absolute; left: 70mm; right: 70mm; bottom: 44mm; padding: 12mm 0 0 3.4mm; border-top: 0.6mm solid rgba(240,238,230,0.3);
+  text-align: center; font-size: 8mm; letter-spacing: 3.4mm; color: var(--dim); }
+.bill i { font-style: normal; margin: 0 5mm; color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <img class="art" src="out/assets/hero.jpg" alt="네온 간판이 솟은 밤시장 거리에서 사무라이가 잔상을 끌며 감염체 무리로 돌진하는 실제 게임 장면">
+  <div class="shade"></div>
+  <div class="title">
+    <p class="kr"><span>나이트 오울</span></p>
+    <h1><s></s><s></s>NIGHT OWL</h1>
+    <p class="tag">밤이 끝날 때까지, 방어선을 사수하라</p>
+  </div>
+  <p class="bill">3인칭 생존 액션<i>/</i>PC<i>/</i>1~4인 협동</p>
+</div>
+</body>
+</html>
